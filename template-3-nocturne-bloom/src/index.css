@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@theme {
+  --color-midnight-navy: #0B1026;
+  --color-deep-plum: #2D1B3D;
+  --color-mauve: #9B7B8F;
+  --color-champagne-blush: #E8D5C4;
+  --color-ivory: #F7F3EE;
+  --color-silver-mist: #C8C4CE;
+  --color-warm-taupe: #A89888;
+
+  --font-serif: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --font-script: "Great Vibes", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-midnight-navy);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(232, 213, 196, 0.3);
+    color: #F7F3EE;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(232, 213, 196, 0.6);
+    outline-offset: 3px;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0B1026;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(232, 213, 196, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 213, 196, 0.4);
+}
+
+/* Animated gradient mesh background utility */
+.gradient-mesh {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(45, 27, 61, 0.5) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(155, 123, 143, 0.15) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 80%, rgba(232, 213, 196, 0.08) 0%, transparent 45%),
+    #0B1026;
+}

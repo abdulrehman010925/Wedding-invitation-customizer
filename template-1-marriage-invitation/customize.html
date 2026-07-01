@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customize Marriage Invitation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: white;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    h1 {
+      text-align: center;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    .btn {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Customize Marriage Invitation</h1>
+    <form id="customizeForm">
+      <div class="form-group">
+        <label for="brideName">Bride's Name:</label>
+        <input type="text" id="brideName" placeholder="Enter bride's name" required>
+      </div>
+      <div class="form-group">
+        <label for="groomName">Groom's Name:</label>
+        <input type="text" id="groomName" placeholder="Enter groom's name" required>
+      </div>
+      <div class="form-group">
+        <label for="weddingDate">Wedding Date:</label>
+        <input type="date" id="weddingDate" required>
+      </div>
+      <div class="form-group">
+        <label for="venue">Venue:</label>
+        <input type="text" id="venue" placeholder="Enter venue name" required>
+      </div>
+      <div class="form-group">
+        <label for="location">Location:</label>
+        <input type="text" id="location" placeholder="Enter location" required>
+      </div>
+      <button type="submit" class="btn">Generate Invitation</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('customizeForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Collect form data
+      const brideName = document.getElementById('brideName').value;
+      const groomName = document.getElementById('groomName').value;
+      const weddingDate = document.getElementById('weddingDate').value;
+      const venue = document.getElementById('venue').value;
+      const location = document.getElementById('location').value;
+
+      // Store data in localStorage
+      localStorage.setItem('weddingData', JSON.stringify({
+        brideName,
+        groomName,
+        weddingDate,
+        venue,
+        location
+      }));
+
+      // Redirect to the template with the customized data
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

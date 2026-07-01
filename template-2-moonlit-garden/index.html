@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><span id="titleBrideName">Amelia</span> & <span id="titleGroomName">Julian</span></title>
+    <style>
+        :root {
+            --dark-green: #0e1c17;
+            --light-green: #13261f;
+            --ivory: #f7f2e9;
+            --champagne: #d8b980;
+            --blush: #e6c8c7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--dark-green);
+            color: var(--ivory);
+            line-height: 1.6;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(14, 28, 23, 0.9), rgba(14, 28, 23, 0.9)),
+                        url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            background-color: rgba(14, 28, 23, 0.9);
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-family: 'Georgia', serif;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero .date {
+            font-size: 1.6rem;
+            margin: 30px 0 20px;
+            color: var(--champagne);
+            font-style: italic;
+        }
+
+        .hero .location {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            color: rgba(247, 242, 233, 0.9);
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--champagne), var(--blush));
+            color: #10211c;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 12px 30px rgba(216, 185, 128, 0.25);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 36px rgba(216, 185, 128, 0.34);
+        }
+
+        .footer {
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer p {
+            color: rgba(247, 242, 233, 0.7);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-content {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>
+                <span id="brideName">Amelia</span> & <span id="groomName">Julian</span>
+            </h1>
+            <div class="date">
+                <span id="weddingDate">June Fifteenth, Two Thousand Twenty-Five</span>
+            </div>
+            <div class="location">
+                <span id="location">Moonlit Gardens, Napa Valley, California</span>
+            </div>
+            <a href="customize.html" class="btn">Customize Invitation</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 <span id="footerNames">Amelia & Julian</span></p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const weddingData = JSON.parse(localStorage.getItem('weddingData')) || {};
+            
+            // Update editable elements with data from localStorage
+            if (weddingData.brideName) {
+                document.getElementById('brideName').textContent = weddingData.brideName;
+                document.getElementById('titleBrideName').textContent = weddingData.brideName;
+            }
+            
+            if (weddingData.groomName) {
+                document.getElementById('groomName').textContent = weddingData.groomName;
+                document.getElementById('titleGroomName').textContent = weddingData.groomName;
+            }
+            
+            if (weddingData.weddingDate) {
+                document.getElementById('weddingDate').textContent = weddingData.weddingDate;
+            }
+            
+            if (weddingData.location) {
+                document.getElementById('location').textContent = weddingData.location;
+            }
+            
+            if (weddingData.brideName && weddingData.groomName) {
+                document.getElementById('footerNames').textContent = `${weddingData.brideName} & ${weddingData.groomName}`;
+            }
+        });
+    </script>
+</body>
+</html>

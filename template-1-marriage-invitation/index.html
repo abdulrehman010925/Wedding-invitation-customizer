@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><span id="titleBrideName">Eleanor</span> & <span id="titleGroomName">Alexander</span></title>
+    <style>
+        :root {
+            --primary: #B76E79;
+            --secondary: #D4A5A5;
+            --accent: #C9A962;
+            --light: #F7F2E9;
+            --dark: #1A2F23;
+            --text: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)),
+                        url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero-content {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-family: 'Georgia', serif;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .hero .ampersand {
+            font-size: 4rem;
+            color: var(--primary);
+            font-style: italic;
+            margin: 0 15px;
+        }
+
+        .hero .date {
+            font-size: 1.5rem;
+            margin: 30px 0 20px;
+            color: var(-- dark);
+        }
+
+        .hero .location {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            color: var(--text);
+        }
+
+        /* RSVP Button */
+        .rsvp-btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .rsvp-btn:hover {
+            background-color: #a15e69;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(183, 110, 121, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--dark);
+            color: var(--light);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .ampersand {
+                font-size: 3rem;
+            }
+
+            .hero-content {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>
+                <span id="brideName">Eleanor</span>
+                <span class="ampersand">&</span>
+                <span id="groomName">Alexander</span>
+            </h1>
+            <div class="date">
+                <span id="weddingDate">Saturday, June 15, 2025</span>
+            </div>
+            <div class="location">
+                <span id="location">Rosewood Manor Estate, Napa Valley, California</span>
+            </div>
+            <a href="customize.html" class="rsvp-btn">Customize Invitation</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 <span id="footerNames">Eleanor & Alexander</span></p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const weddingData = JSON.parse(localStorage.getItem('weddingData')) || {};
+            
+            // Update editable elements with data from localStorage
+            if (weddingData.brideName) {
+                document.getElementById('brideName').textContent = weddingData.brideName;
+                document.getElementById('titleBrideName').textContent = weddingData.brideName;
+            }
+            
+            if (weddingData.groomName) {
+                document.getElementById('groomName').textContent = weddingData.groomName;
+                document.getElementById('titleGroomName').textContent = weddingData.groomName;
+            }
+            
+            if (weddingData.weddingDate) {
+                document.getElementById('weddingDate').textContent = weddingData.weddingDate;
+            }
+            
+            if (weddingData.location) {
+                document.getElementById('location').textContent = weddingData.location;
+            }
+            
+            if (weddingData.brideName && weddingData.groomName) {
+                document.getElementById('footerNames').textContent = `${weddingData.brideName} & ${weddingData.groomName}`;
+            }
+        });
+    </script>
+</body>
+</html>
